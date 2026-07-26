@@ -1,0 +1,4 @@
+# Make GitHub language stats reflect the Flask/Python app instead of the UI bytes.
+static/** linguist-vendored
+templates/** linguist-vendored
+*.py linguist-detectable=true
