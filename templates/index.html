@@ -4,19 +4,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ethics Compass</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="../static/styles.css" />
   </head>
   <body>
-    <main class="app-shell">
+    <main class="app-shell" id="app-shell">
       <aside class="side-rail" aria-label="Navigation">
-        <button class="menu-button" type="button" aria-label="Open menu">
+        <button class="menu-button" id="menu-button" type="button" aria-label="Toggle menu" aria-expanded="true">
           <span></span>
           <span></span>
           <span></span>
         </button>
 
         <a class="brand-lockup" href="#chat-title" aria-label="Ethics Compass home">
-          <img src="assets/compass-mascot.png" alt="" />
+          <img src="../static/assets/compass-mascot.png" alt="" />
           <span>Ethics Compass</span>
         </a>
 
@@ -43,28 +43,30 @@
             <span>Data boundaries</span>
           </button>
         </nav>
+
+        <section class="saved-reflections" aria-labelledby="saved-reflections-title">
+          <h2 id="saved-reflections-title">Saved</h2>
+          <div id="saved-reflections-list"></div>
+        </section>
       </aside>
 
       <section class="chat-stage" aria-labelledby="chat-title">
         <div class="top-actions" aria-label="Account actions">
-          <button class="coin-pill" type="button" aria-label="Credits">
-            <span>C</span>
-            <strong>25</strong>
-          </button>
-          <button class="round-button" type="button" aria-label="Notifications">
-            <span class="bell-icon"></span>
+          <button class="profile-button" type="button" id="profile-button" aria-haspopup="dialog">
+            <span id="profile-initial">?</span>
+            <strong id="profile-label">Create profile</strong>
           </button>
         </div>
 
         <div class="floating-mascots" aria-hidden="true">
-          <img class="mascot mini one" src="assets/compass-mascot.png" alt="" />
-          <img class="mascot mini two" src="assets/compass-mascot.png" alt="" />
-          <img class="mascot mini three" src="assets/compass-mascot.png" alt="" />
+          <img class="mascot mini one" src="../static/assets/compass-mascot.png" alt="" />
+          <img class="mascot mini two" src="../static/assets/compass-mascot.png" alt="" />
+          <img class="mascot mini three" src="../static/assets/compass-mascot.png" alt="" />
         </div>
 
         <header class="character-header">
           <div class="avatar-stack">
-            <img src="assets/compass-mascot.png" alt="Ethics Compass mascot" />
+            <img src="../static/assets/compass-mascot.png" alt="Ethics Compass mascot" />
             <span class="status-dot" aria-hidden="true"></span>
           </div>
           <div>
@@ -79,7 +81,7 @@
 
         <section class="chat-window" aria-label="Decision chat">
           <div class="message-row mascot-message">
-            <img src="assets/compass-mascot.png" alt="" />
+            <img src="../static/assets/compass-mascot.png" alt="" />
             <div class="message">
               <strong>Compass</strong>
               <p>
@@ -97,7 +99,7 @@
           </div>
 
           <div class="message-row mascot-message">
-            <img src="assets/compass-mascot.png" alt="" />
+            <img src="../static/assets/compass-mascot.png" alt="" />
             <div class="message">
               <strong>Compass</strong>
               <p id="compass-reply">
@@ -159,6 +161,22 @@
           <span>The app compares reasoning. You make the final decision.</span>
         </div>
 
+        <div class="analysis-actions" aria-label="Analysis actions">
+          <button class="utility-button" type="button" id="save-reflection-button">Save</button>
+          <button class="utility-button" type="button" id="copy-analysis-button">Copy</button>
+        </div>
+
+        <section class="decision-brief" aria-label="Decision brief">
+          <div class="next-question">
+            <p class="eyebrow">best next question</p>
+            <p id="next-question-text">What information would most change your judgment?</p>
+          </div>
+          <div class="comparison-card">
+            <p class="eyebrow">framework snapshot</p>
+            <div class="comparison-list" id="comparison-list"></div>
+          </div>
+        </section>
+
         <div class="framework-tabs" role="tablist" aria-label="Ethical frameworks">
           <button class="tab active" type="button" data-framework="Consequentialism">Consequentialism</button>
           <button class="tab" type="button" data-framework="Deontology">Deontology</button>
@@ -174,6 +192,65 @@
       </aside>
     </main>
 
-    <script src="script.js"></script>
+    <div class="modal-backdrop" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" hidden>
+      <section class="profile-modal-card">
+        <button class="modal-close" type="button" id="profile-modal-close" aria-label="Close profile dialog">x</button>
+
+        <div class="profile-auth-view" id="profile-auth-view">
+          <p class="eyebrow">profile</p>
+          <h2 id="profile-modal-title">Create your profile</h2>
+          <p class="modal-copy">
+            This MVP uses a local demo Google-style sign-up. Production Google sign-in needs a Google OAuth client ID and server-side token verification.
+          </p>
+
+          <label class="profile-field" for="profile-name-input">
+            Name
+            <input id="profile-name-input" type="text" autocomplete="name" placeholder="Your name" />
+          </label>
+
+          <label class="profile-field" for="profile-email-input">
+            Email
+            <input id="profile-email-input" type="email" autocomplete="email" placeholder="you@example.com" />
+          </label>
+
+          <label class="consent-check">
+            <input id="terms-consent-input" type="checkbox" />
+            <span>
+              I consent to the MVP data practices and accept the
+              <a href="terms.html">Terms</a> and
+              <a href="privacy.html">Privacy Policy</a>.
+            </span>
+          </label>
+
+          <button class="google-button" type="button" id="google-signup-button">
+            <span>G</span>
+            Continue with Google
+          </button>
+
+          <div class="two-factor-panel" id="two-factor-panel" hidden>
+            <p class="eyebrow">2fa verification</p>
+            <p>Enter this MVP demo code: <strong id="two-factor-code">000000</strong></p>
+            <div class="two-factor-row">
+              <input id="two-factor-input" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit code" />
+              <button class="utility-button" type="button" id="verify-two-factor-button">Verify</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-signed-in-view" id="profile-signed-in-view" hidden>
+          <p class="eyebrow">profile</p>
+          <h2 id="signed-in-name">Signed in</h2>
+          <p id="signed-in-email" class="modal-copy"></p>
+          <div class="profile-status-list">
+            <span>Google-style MVP profile</span>
+            <span>2FA verified</span>
+            <span>Terms accepted</span>
+          </div>
+          <button class="utility-button" type="button" id="sign-out-button">Sign out</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="../static/script.js"></script>
   </body>
 </html>
