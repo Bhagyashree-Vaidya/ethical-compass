@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ethics Compass</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="side-rail" aria-label="Navigation">
+        <button class="menu-button" type="button" aria-label="Open menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <a class="brand-lockup" href="#chat-title" aria-label="Ethics Compass home">
+          <img src="assets/compass-mascot.png" alt="" />
+          <span>Ethics Compass</span>
+        </a>
+
+        <button class="new-chat" type="button" id="new-chat-button">
+          <span aria-hidden="true">+</span>
+          New reflection
+        </button>
+
+        <nav class="conversation-list" aria-label="Example decisions">
+          <button type="button" data-sample="My company wants me to dark pattern users into paying more.">
+            <strong>Product pressure</strong>
+            <span>Dark patterns and users</span>
+          </button>
+          <button type="button" data-sample="I found out my partner lied about something important.">
+            <strong>Relationship honesty</strong>
+            <span>Trust, repair, and boundaries</span>
+          </button>
+          <button type="button" data-sample="My friend cheated on an exam and asked me not to tell anyone.">
+            <strong>Academic integrity</strong>
+            <span>Loyalty and fairness</span>
+          </button>
+          <button type="button" data-sample="A team is collecting user data without clear consent.">
+            <strong>Privacy consent</strong>
+            <span>Data boundaries</span>
+          </button>
+        </nav>
+      </aside>
+
+      <section class="chat-stage" aria-labelledby="chat-title">
+        <div class="top-actions" aria-label="Account actions">
+          <button class="coin-pill" type="button" aria-label="Credits">
+            <span>C</span>
+            <strong>25</strong>
+          </button>
+          <button class="round-button" type="button" aria-label="Notifications">
+            <span class="bell-icon"></span>
+          </button>
+        </div>
+
+        <div class="floating-mascots" aria-hidden="true">
+          <img class="mascot mini one" src="assets/compass-mascot.png" alt="" />
+          <img class="mascot mini two" src="assets/compass-mascot.png" alt="" />
+          <img class="mascot mini three" src="assets/compass-mascot.png" alt="" />
+        </div>
+
+        <header class="character-header">
+          <div class="avatar-stack">
+            <img src="assets/compass-mascot.png" alt="Ethics Compass mascot" />
+            <span class="status-dot" aria-hidden="true"></span>
+          </div>
+          <div>
+            <p class="eyebrow">(e.c) labs</p>
+            <h1 id="chat-title">Ethics Compass</h1>
+            <p>
+              A cute reasoning buddy that compares frameworks, keeps the
+              decision yours, and never declares one moral answer.
+            </p>
+          </div>
+        </header>
+
+        <section class="chat-window" aria-label="Decision chat">
+          <div class="message-row mascot-message">
+            <img src="assets/compass-mascot.png" alt="" />
+            <div class="message">
+              <strong>Compass</strong>
+              <p>
+                Tell me the situation. I will map the tension through different
+                ethical frameworks, then hand the decision back to you.
+              </p>
+            </div>
+          </div>
+
+          <div class="message-row user-message" id="user-message">
+            <div class="message">
+              <strong>You</strong>
+              <p id="current-situation">My company wants me to dark pattern users into paying more.</p>
+            </div>
+          </div>
+
+          <div class="message-row mascot-message">
+            <img src="assets/compass-mascot.png" alt="" />
+            <div class="message">
+              <strong>Compass</strong>
+              <p id="compass-reply">
+                I see meaningful disagreement here. Consequences, duties,
+                care, justice, privacy, and professional standards each tug in
+                a slightly different direction.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <form class="composer" id="decision-form">
+          <label for="decision-input">Decision to explore</label>
+          <div class="composer-row">
+            <textarea
+              id="decision-input"
+              rows="2"
+              placeholder="Describe the choice you are wrestling with..."
+            ></textarea>
+            <button class="analyze-button" type="submit" aria-label="Analyze decision">
+              <span class="arrow-icon"></span>
+            </button>
+          </div>
+        </form>
+
+        <div class="tilt-deck" aria-label="Quick prompts">
+          <button class="tilt-card pink" type="button" data-sample="I found out my partner lied about something important.">
+            relationship honesty
+          </button>
+          <button class="tilt-card lime" type="button" data-sample="My friend cheated on an exam and asked me not to tell anyone.">
+            academic integrity
+          </button>
+          <button class="tilt-card rose" type="button" data-sample="My company wants me to dark pattern users into paying more.">
+            product pressure
+          </button>
+          <button class="tilt-card butter" type="button" data-sample="My parents want me to marry someone I do not want to marry.">
+            family autonomy
+          </button>
+          <button class="tilt-card cyan" type="button" data-sample="A team is collecting user data without clear consent.">
+            privacy consent
+          </button>
+        </div>
+      </section>
+
+      <aside class="analysis-panel" aria-labelledby="analysis-title">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">framework analysis</p>
+            <h2 id="analysis-title">No single moral answer</h2>
+          </div>
+          <div class="tension-meter" aria-label="Moral tension score">
+            <span id="tension-score">--</span>
+            <small>tension</small>
+          </div>
+        </div>
+
+        <div class="guardrail">
+          <strong>Compass rule:</strong>
+          <span>The app compares reasoning. You make the final decision.</span>
+        </div>
+
+        <div class="framework-tabs" role="tablist" aria-label="Ethical frameworks">
+          <button class="tab active" type="button" data-framework="Consequentialism">Consequentialism</button>
+          <button class="tab" type="button" data-framework="Deontology">Deontology</button>
+          <button class="tab" type="button" data-framework="Virtue Ethics">Virtue Ethics</button>
+          <button class="tab" type="button" data-framework="Care Ethics">Care Ethics</button>
+          <button class="tab" type="button" data-framework="Ethical Egoism">Ethical Egoism</button>
+          <button class="tab" type="button" data-framework="Justice">Justice</button>
+          <button class="tab" type="button" data-framework="Privacy Ethics">Privacy Ethics</button>
+          <button class="tab" type="button" data-framework="Professional Ethics">Professional Ethics</button>
+        </div>
+
+        <article class="framework-output" id="framework-output"></article>
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
